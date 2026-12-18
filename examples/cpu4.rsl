@@ -1,0 +1,108 @@
+// 4-bit Accumulator CPU with 16x8 ROM program memory and 7-segment hex display output
+//
+// ISA (8-bit instruction: [7:4] opcode, [3:0] immediate/address):
+//   0x0: NOP
+//   0x1: LDI imm   (acc <= imm)
+//   0x2: ADD       (acc <= acc + b)
+//   0x3: SUB       (acc <= acc - b)
+//   0x4: AND imm   (acc <= acc & imm)
+//   0x5: XOR imm   (acc <= acc ^ imm)
+//   0x6: LDB imm   (b <= imm)
+//   0x7: SWAP      (acc <= b; b <= acc)
+//   0x8: JMP addr  (pc <= addr)
+//   0x9: JZ  addr  (pc <= (acc == 0) ? addr : pc + 1)
+//   0xA: JNZ addr  (pc <= (acc != 0) ? addr : pc + 1)
+//   0xB: ADDI imm  (acc <= acc + imm)
+//   0xF: HALT      (halt <= 1)
+//
+// Default program: Fibonacci sequence (0, 1, 1, 2, 3, 5, 8, D, ...)
+//   0: LDI 0x0
+//   1: LDB 0x1
+//   2: ADD
+//   3: SWAP
+//   4: JNZ 0x2
+//   5: JMP 0x0
+module cpu4(clk, rst) -> (acc[4], pc_out[4], halted, a, b, c, d, e, f, g) {
+    rom IMEM[16][8] = {
+        8'h10, // 0: LDI 0
+        8'h61, // 1: LDB 1
+        8'h20, // 2: ADD
+        8'h70, // 3: SWAP
+        8'hA2, // 4: JNZ 2
+        8'h80, // 5: JMP 0
+        8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0, 8'hF0,
+    };
+
+    rom SEG7[16][7] = {
+        7'h3F, 7'h06, 7'h5B, 7'h4F,
+        7'h66, 7'h6D, 7'h7D, 7'h07,
+        7'h7F, 7'h6F, 7'h77, 7'h7C,
+        7'h39, 7'h5E, 7'h79, 7'h71,
+    };
+
+    reg pc[4];
+    reg r_acc[4];
+    reg r_b[4];
+    reg r_halt;
+
+    wire instr[8] = IMEM[pc];
+    wire op[4] = instr[7:4];
+    wire imm[4] = instr[3:0];
+
+    // Single shared 4-bit adder/subtractor for ADD, SUB, ADDI
+    wire is_sub = (op == 4'h3);
+    wire use_imm = (op == 4'hB);
+    wire rhs_raw[4] = use_imm ? imm : r_b;
+    wire rhs[4] = rhs_raw ^ {4{is_sub}};
+    wire alu_arith[4];
+    wire unused_c;
+    (alu_arith, unused_c) = add(r_acc, rhs, is_sub);
+
+    wire acc_zero = (r_acc == 4'd0);
+    wire take_jmp = (op == 4'h8) | ((op == 4'h9) & acc_zero) | ((op == 4'hA) & ~acc_zero);
+
+    wire next_acc[4] = match (op) {
+        4'h1:             imm,
+        4'h2, 4'h3, 4'hB: alu_arith,
+        4'h4:             r_acc & imm,
+        4'h5:             r_acc ^ imm,
+        4'h7:             r_b,
+        _:                r_acc,
+    };
+
+    wire next_b[4] = match (op) {
+        4'h6: imm,
+        4'h7: r_acc,
+        _:    r_b,
+    };
+
+    on posedge(clk) {
+        if (rst) {
+            pc <= 4'd0;
+            r_acc <= 4'd0;
+            r_b <= 4'd0;
+            r_halt <= 0;
+        } else if (~r_halt) {
+            if (op == 4'hF) {
+                r_halt <= 1;
+            } else {
+                pc <= take_jmp ? imm : (pc + 4'd1);
+                r_acc <= next_acc;
+                r_b <= next_b;
+            }
+        }
+    }
+
+    acc = r_acc;
+    pc_out = pc;
+    halted = r_halt;
+
+    wire seg[7] = SEG7[r_acc];
+    a = seg[0];
+    b = seg[1];
+    c = seg[2];
+    d = seg[3];
+    e = seg[4];
+    f = seg[5];
+    g = seg[6];
+}

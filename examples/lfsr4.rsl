@@ -1,0 +1,14 @@
+// 4-bit maximal-length Fibonacci LFSR (taps x^4 + x^3 + 1, period 15)
+// Assert rst for 1 clock pulse to seed with 4'b0001.
+module lfsr4(clk, rst, en) -> q[4] {
+    reg s[4];
+    wire fb = s[3] ^ s[2];
+    on posedge(clk) {
+        if (rst) {
+            s <= 4'b0001;
+        } else if (en) {
+            s <= {s[2:0], fb};
+        }
+    }
+    q = s;
+}

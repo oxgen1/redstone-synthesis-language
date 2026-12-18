@@ -1,0 +1,7 @@
+// 1-bit full adder
+module full_adder(a, b, cin) -> (sum, cout) {
+    wire p = a ^ b;
+    wire g = a & b;
+    sum = p ^ cin;
+    cout = g | (p & cin);
+}

@@ -1,0 +1,25 @@
+// 4-bit hex (0-F) to 7-segment display decoder using a hardened ROM macro
+//
+//    aaa
+//   f   b
+//    ggg
+//   e   c
+//    ddd
+//
+// Bit 0 = a .. Bit 6 = g (active-high)
+module seg7_rom(x[4]) -> (a, b, c, d, e, f, g) {
+    rom TABLE[16][7] = {
+        7'h3F, 7'h06, 7'h5B, 7'h4F,
+        7'h66, 7'h6D, 7'h7D, 7'h07,
+        7'h7F, 7'h6F, 7'h77, 7'h7C,
+        7'h39, 7'h5E, 7'h79, 7'h71,
+    };
+    wire seg[7] = TABLE[x];
+    a = seg[0];
+    b = seg[1];
+    c = seg[2];
+    d = seg[3];
+    e = seg[4];
+    f = seg[5];
+    g = seg[6];
+}

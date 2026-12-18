@@ -1,0 +1,9 @@
+{
+  "steps": [
+    { "name": "reset",   "set": { "rst": 1, "en": 0 }, "pulse": "clk", "expect": { "count": 0 } },
+    { "name": "count 5", "set": { "rst": 0, "en": 1 }, "pulse": "clk", "repeat": 5, "expect": { "count": 5 } },
+    { "name": "hold",    "set": { "en": 0 },           "pulse": "clk", "repeat": 2, "expect": { "count": 5 } },
+    { "name": "wrap",    "set": { "en": 1 },           "pulse": "clk", "repeat": 12, "expect": { "count": 1 } },
+    { "name": "rst",     "set": { "rst": 1 },          "pulse": "clk", "expect": { "count": 0 } }
+  ]
+}

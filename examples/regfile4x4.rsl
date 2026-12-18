@@ -1,0 +1,4 @@
+// 4x4 (4 registers, 4 bits each) 1W1R register file using the hardened RegFileMacro
+module regfile4x4(clk, we, waddr[2], wdata[4], raddr[2]) -> rdata[4] {
+    rdata = regfile(clk, we, waddr, wdata, raddr);
+}

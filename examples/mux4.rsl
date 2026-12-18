@@ -1,0 +1,7 @@
+// 4-to-1 multiplexer (2-bit data)
+module mux4(d0[2], d1[2], d2[2], d3[2], sel[2]) -> out[2] {
+    out = (sel == 2'd0) ? d0 :
+          (sel == 2'd1) ? d1 :
+          (sel == 2'd2) ? d2 :
+                          d3;
+}

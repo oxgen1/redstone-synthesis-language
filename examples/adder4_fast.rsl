@@ -1,0 +1,4 @@
+// 4-bit adder using the hardened stacked-comparator AdderMacro
+module adder4_fast(a[4], b[4], cin) -> (sum[4], cout) {
+    (sum, cout) = add(a, b, cin);
+}

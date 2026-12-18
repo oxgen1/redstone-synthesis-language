@@ -1,0 +1,16 @@
+// Parameterized Program Counter with reset, halt, load (jump/branch), and increment
+module pc<N = 4>(clk, rst, halt, load, inc, target[N]) -> addr[N] {
+    reg q[N];
+    on posedge(clk) {
+        if (rst) {
+            q <= 0;
+        } else if (halt) {
+            q <= q;
+        } else if (load) {
+            q <= target;
+        } else if (inc) {
+            q <= q + 1;
+        }
+    }
+    addr = q;
+}

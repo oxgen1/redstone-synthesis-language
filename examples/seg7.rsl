@@ -1,0 +1,36 @@
+// 4-bit hex (0-F) to 7-segment display decoder (active-high)
+//
+//    aaa
+//   f   b
+//   f   b
+//    ggg
+//   e   c
+//   e   c
+//    ddd
+//
+// Encoded as negated OFF-sets (maxterms) for compact redstone synthesis.
+module seg7(x[4]) -> (a, b, c, d, e, f, g) {
+    wire m0  = (x == 4'h0);
+    wire m1  = (x == 4'h1);
+    wire m2  = (x == 4'h2);
+    wire m3  = (x == 4'h3);
+    wire m4  = (x == 4'h4);
+    wire m5  = (x == 4'h5);
+    wire m6  = (x == 4'h6);
+    wire m7  = (x == 4'h7);
+    wire m9  = (x == 4'h9);
+    wire m10 = (x == 4'hA);
+    wire m11 = (x == 4'hB);
+    wire m12 = (x == 4'hC);
+    wire m13 = (x == 4'hD);
+    wire m14 = (x == 4'hE);
+    wire m15 = (x == 4'hF);
+
+    a = ~(m1 | m4 | m11 | m13);
+    b = ~(m5 | m6 | m11 | m12 | m14 | m15);
+    c = ~(m2 | m12 | m14 | m15);
+    d = ~(m1 | m4 | m7 | m10 | m15);
+    e = ~(m1 | m3 | m4 | m5 | m7 | m9);
+    f = ~(m1 | m2 | m3 | m7 | m13);
+    g = ~(m0 | m1 | m7 | m12);
+}

@@ -1,0 +1,10 @@
+{
+  "steps": [
+    { "name": "reset",     "set": { "rst": 1, "halt": 0, "load": 0, "inc": 0, "target": 0 }, "pulse": "clk", "expect": { "addr": 0 } },
+    { "name": "inc x3",    "set": { "rst": 0, "inc": 1 }, "pulse": "clk", "repeat": 3, "expect": { "addr": 3 } },
+    { "name": "jump 0xA",  "set": { "load": 1, "target": "0xA" }, "pulse": "clk", "expect": { "addr": "0xA" } },
+    { "name": "inc",       "set": { "load": 0, "inc": 1 }, "pulse": "clk", "expect": { "addr": "0xB" } },
+    { "name": "halt",      "set": { "halt": 1 }, "pulse": "clk", "repeat": 3, "expect": { "addr": "0xB" } },
+    { "name": "resume",    "set": { "halt": 0 }, "pulse": "clk", "expect": { "addr": "0xC" } }
+  ]
+}

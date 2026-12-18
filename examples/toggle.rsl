@@ -1,0 +1,12 @@
+// 1-bit toggle flip-flop (rising-edge triggered)
+module toggle(clk, rst) -> q {
+    reg state;
+    on posedge(clk) {
+        if (rst) {
+            state <= 0;
+        } else {
+            state <= ~state;
+        }
+    }
+    q = state;
+}

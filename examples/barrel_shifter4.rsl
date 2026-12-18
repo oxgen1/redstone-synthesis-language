@@ -1,0 +1,33 @@
+// 4-bit barrel shifter: mode 0=SHL, 1=SHR, 2=ROL, 3=ROR
+module barrel_shifter4(x[4], amt[2], mode[2]) -> y[4] {
+    wire shl[4] = match (amt) {
+        2'd0: x,
+        2'd1: {x[2:0], 1'b0},
+        2'd2: {x[1:0], 2'b00},
+        _:    {x[0], 3'b000},
+    };
+    wire shr[4] = match (amt) {
+        2'd0: x,
+        2'd1: {1'b0, x[3:1]},
+        2'd2: {2'b00, x[3:2]},
+        _:    {3'b000, x[3]},
+    };
+    wire rol[4] = match (amt) {
+        2'd0: x,
+        2'd1: {x[2:0], x[3]},
+        2'd2: {x[1:0], x[3:2]},
+        _:    {x[0], x[3:1]},
+    };
+    wire ror[4] = match (amt) {
+        2'd0: x,
+        2'd1: {x[0], x[3:1]},
+        2'd2: {x[1:0], x[3:2]},
+        _:    {x[2:0], x[3]},
+    };
+    y = match (mode) {
+        2'd0: shl,
+        2'd1: shr,
+        2'd2: rol,
+        _:    ror,
+    };
+}

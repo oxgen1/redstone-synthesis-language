@@ -1,0 +1,12 @@
+// Parameterized N-bit ripple-carry adder using generics and a generate `for` loop
+// Compile with: python3 rslc.py compile examples/adder_n.rsl -P N=8
+import "full_adder.rsl";
+
+module adder_n<N = 4>(a[N], b[N], cin) -> (sum[N], cout) {
+    wire c[N + 1];
+    c[0] = cin;
+    for i in 0..N {
+        (sum[i], c[i + 1]) = full_adder(a[i], b[i], c[i]);
+    }
+    cout = c[N];
+}

@@ -1,0 +1,19 @@
+{
+  "steps": [
+    { "name": "reset",     "set": { "rst": 1 }, "pulse": "clk", "expect": { "pc_out": 0, "acc": 0, "halted": 0 } },
+    { "name": "LDI 0",     "set": { "rst": 0 }, "pulse": "clk", "expect": { "pc_out": 1, "acc": 0 } },
+    { "name": "LDB 1",                          "pulse": "clk", "expect": { "pc_out": 2, "acc": 0 } },
+    { "name": "ADD -> 1",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 1 } },
+    { "name": "SWAP",                           "pulse": "clk", "expect": { "pc_out": 4, "acc": 1 } },
+    { "name": "JNZ 2",                          "pulse": "clk", "expect": { "pc_out": 2, "acc": 1 } },
+    { "name": "ADD -> 2",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 2, "a": 1, "b": 1, "c": 0, "d": 1, "e": 1, "f": 0, "g": 1 } },
+    { "name": "SWAP+JNZ",                       "pulse": "clk", "repeat": 2, "expect": { "pc_out": 2, "acc": 1 } },
+    { "name": "ADD -> 3",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 3 } },
+    { "name": "SWAP+JNZ",                       "pulse": "clk", "repeat": 2, "expect": { "pc_out": 2, "acc": 2 } },
+    { "name": "ADD -> 5",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 5 } },
+    { "name": "SWAP+JNZ",                       "pulse": "clk", "repeat": 2, "expect": { "pc_out": 2, "acc": 3 } },
+    { "name": "ADD -> 8",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 8 } },
+    { "name": "SWAP+JNZ",                       "pulse": "clk", "repeat": 2, "expect": { "pc_out": 2, "acc": 5 } },
+    { "name": "ADD -> D",                       "pulse": "clk", "expect": { "pc_out": 3, "acc": 13, "a": 0, "b": 1, "c": 1, "d": 1, "e": 1, "f": 0, "g": 1 } }
+  ]
+}

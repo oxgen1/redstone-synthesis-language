@@ -1,0 +1,6 @@
+// 4-bit unsigned magnitude comparator
+module comparator4(a[4], b[4]) -> (eq, lt, gt) {
+    eq = a == b;
+    lt = a < b;
+    gt = a > b;
+}

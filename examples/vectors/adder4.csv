@@ -1,0 +1,8 @@
+# 4-bit adder test vectors (supports decimal, 0x hex, 0b binary, and * don't-care)
+name,        a,    b,  cin, sum, cout
+zero,        0,    0,    0,   0,    0
+cin_only,    0,    0,    1,   1,    0
+basic,       7,    5,    1,  13,    0
+wrap,       15,    0,    1,   0,    1
+max,        15,   15,    1,  15,    1
+hex_test, 0x0A, 0x05,    0, 0xF,    0

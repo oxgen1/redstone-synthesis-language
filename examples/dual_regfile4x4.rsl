@@ -1,0 +1,6 @@
+// 4x4 dual-read (1W2R) register file for RISC ALU (rs1, rs2)
+// Implemented as two mirrored hardened RegFileMacro banks sharing the write port.
+module dual_regfile4x4(clk, we, waddr[2], wdata[4], raddr1[2], raddr2[2]) -> (rdata1[4], rdata2[4]) {
+    rdata1 = regfile(clk, we, waddr, wdata, raddr1);
+    rdata2 = regfile(clk, we, waddr, wdata, raddr2);
+}

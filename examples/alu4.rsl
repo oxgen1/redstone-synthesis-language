@@ -1,0 +1,16 @@
+// 4-bit ALU: 0=ADD, 1=SUB, 2=AND, 3=XOR
+// Uses a single shared hardened adder/subtractor via b ^ {4{is_sub}} + cin=is_sub.
+module alu4(a[4], b[4], op[2]) -> (out[4], zero) {
+    wire is_sub = (op == 2'd1);
+    wire b_eff[4] = b ^ {4{is_sub}};
+    wire arith[4];
+    wire unused_cout;
+    (arith, unused_cout) = add(a, b_eff, is_sub);
+
+    out = match (op) {
+        2'd0, 2'd1: arith,
+        2'd2:       a & b,
+        _:          a ^ b,
+    };
+    zero = (out == 4'd0);
+}
